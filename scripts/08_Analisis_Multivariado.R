@@ -85,7 +85,7 @@ grafico_integrado <- ggplot(
 grafico_integrado
 ggsave(
   filename = here(
-    "outputs",
+    "figures",
     "Mapa_calor_correlaciones_integrado.png"
   ),
   plot = grafico_integrado,

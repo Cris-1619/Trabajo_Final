@@ -6,89 +6,13 @@ datos_largos <- readRDS(
   here("datos_procesados", "datos_largos.rds")
 )
 
-variables <- c(
-  "pH",
-  "DO_mg_L",
-  "Conductividad_uS_cm",
-  "DQO_mg_L",
-  "SST_mg_L"
-)
-
-etiquetas <- c(
-  pH = "pH",
-  DO_mg_L = "Oxígeno disuelto (mg/L)",
-  Conductividad_uS_cm = "Conductividad (µS/cm)",
-  DQO_mg_L = "DQO (mg/L)",
-  SST_mg_L = "SST (mg/L)"
-)
-
 datos_operacionales <- datos_largos |>
   pivot_longer(
     cols = all_of(variables),
     names_to = "Variable_Operacional",
     values_to = "Valor_Operacional"
   )
-for (variable in variables) {
 
-  datos_variable <- datos_operacionales |>
-    filter(Variable_Operacional == variable)
-
-  grafico <- ggplot(
-    datos_variable,
-    aes(
-      x = Valor_Operacional,
-      y = Concentracion_ng_L,
-      color = Nombre_Sitio
-    )
-  ) +
-    geom_point(
-      alpha = 0.7,
-      size = 1.8
-    ) +
-    geom_smooth(
-      method = "lm",
-      formula = y ~ x,
-      se = TRUE,
-      linewidth = 0.8
-    ) +
-    facet_wrap(
-      ~ Antibiotico,
-      scales = "free_y",
-      ncol = 5,
-      axes = "all_x",
-      axis.labels = "all_x"
-    ) +
-    labs(
-      title = paste(
-        "Concentración de antibióticos y",
-        etiquetas[[variable]]
-      ),
-      subtitle = "Regresión lineal - Datos simulados",
-      x = etiquetas[[variable]],
-      y = "Concentración (ng/L)",
-      color = "Sitio de muestreo"
-    ) +
-    theme_minimal() +
-    theme(
-      legend.position = "bottom",
-      strip.text = element_text(face = "bold"),
-      panel.grid.minor = element_blank()
-    )
-
-  print(grafico)
-
-  ggsave(
-    filename = here(
-      "outputs",
-      paste0("Regresion_", variable, ".png")
-    ),
-    plot = grafico,
-    width = 16,
-    height = 8,
-    dpi = 300,
-    bg = "white"
-  )
-}
 modelos_operacionales <- datos_operacionales |>
   filter(
     is.finite(Concentracion_ng_L),
@@ -248,7 +172,7 @@ grafico_r2_operacional <- ggplot(
 grafico_r2_operacional
 ggsave(
   filename = here(
-    "outputs",
+    "figures",
     "Mapa_calor_R2_operacional.png"
   ),
   plot = grafico_r2_operacional,

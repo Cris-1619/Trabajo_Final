@@ -48,7 +48,7 @@ grafico_temporal <- ggplot(
 
 grafico_temporal
 dir.create(
-  here("outputs"),
+  here("figures"),
   recursive = TRUE,
   showWarnings = FALSE
 )

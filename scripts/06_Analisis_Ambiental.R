@@ -15,80 +15,7 @@ datos_ambientales <- datos_largos |>
     names_to = "Variable_Ambiental",
     values_to = "Valor_Ambiental"
   )
-variables <- c(
-  "Temperatura_Agua_C",
-  "Caudal_m3_s",
-  "Precipitacion_Diaria_mm"
-)
 
-etiquetas <- c(
-  Temperatura_Agua_C = "Temperatura del agua (°C)",
-  Caudal_m3_s = "Caudal (m³/s)",
-  Precipitacion_Diaria_mm = "Precipitación diaria (mm)"
-)
-
-for (variable in variables) {
-
-  datos_variable <- datos_ambientales |>
-    filter(Variable_Ambiental == variable)
-
-  grafico <- ggplot(
-    datos_variable,
-    aes(
-      x = Valor_Ambiental,
-      y = Concentracion_ng_L,
-      color = Nombre_Sitio
-    )
-  ) +
-    geom_point(alpha = 0.7, size = 1.8) +
-
-    geom_smooth(
-      method = "lm",
-      formula = y ~ x,
-      se = TRUE,
-      linewidth = 0.8
-    ) +
-
-    facet_wrap(
-      ~ Antibiotico,
-      scales = "free_y",
-      ncol = 5,
-      axes = "all_x",
-      axis.labels = "all_x"
-    ) +
-
-    labs(
-      title = paste(
-        "Concentración de antibióticos y",
-        etiquetas[[variable]]
-      ),
-      subtitle = "Regresión lineal - Datos simulados",
-      x = etiquetas[[variable]],
-      y = "Concentración (ng/L)",
-      color = "Sitio de muestreo"
-    ) +
-
-    theme_minimal() +
-    theme(
-      legend.position = "bottom",
-      strip.text = element_text(face = "bold"),
-      panel.grid.minor = element_blank()
-    )
-
-  print(grafico)
-
-  ggsave(
-    filename = here(
-      "outputs",
-      paste0("Regresion_", variable, ".png")
-    ),
-    plot = grafico,
-    width = 16,
-    height = 8,
-    dpi = 300,
-    bg = "white"
-  )
-}
 modelos <- datos_ambientales |>
   filter(
     is.finite(Concentracion_ng_L),
@@ -247,7 +174,7 @@ grafico_r2 <- ggplot(
 grafico_r2
 ggsave(
   filename = here(
-    "outputs",
+    "figures",
     "Mapa_calor_R2.png"
   ),
   plot = grafico_r2,
