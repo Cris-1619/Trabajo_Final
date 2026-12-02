@@ -7,7 +7,7 @@ datos <- read_excel(
   here("datos_raw", "Dataset_Trabajo_VDA.xlsx")
 )
 
-# Antibióticos que analizaremos
+# Antibióticos
 antibioticos <- c(
   "AMX", "AZM", "CIP", "SMX", "CFX",
   "CLR", "AMP", "LEV", "MTZ", "OTC"
@@ -15,7 +15,6 @@ antibioticos <- c(
 
 columnas_ab <- paste0(antibioticos, "_ng_L")
 
-# Verificar columnas
 stopifnot(all(columnas_ab %in% names(datos)))
 
 # Transformar de formato ancho a largo

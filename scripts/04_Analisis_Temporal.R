@@ -55,7 +55,7 @@ dir.create(
 
 ggsave(
   filename = here(
-    "outputs",
+    "figures",
     "Evolucion_temporal_antibioticos.png"
   ),
   plot = grafico_temporal,
