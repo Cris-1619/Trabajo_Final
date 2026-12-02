@@ -3,7 +3,7 @@ library(here)
 library(broom)
 
 datos_largos <- readRDS(
-  here("datos_procesados", "datos_largos.rds")
+  here("datos_procesados", "datos_anomalias.rds")
 )
 
 datos_operacionales <- datos_largos |>
@@ -90,7 +90,6 @@ tabla_operacional <- coeficientes_operacionales |>
     )
   )
 
-View(tabla_operacional)
 resumen_operacional <- tabla_operacional |>
   select(
     Nombre_Sitio,
@@ -103,11 +102,10 @@ resumen_operacional <- tabla_operacional |>
     values_from = Coeficiente
   )
 
-View(resumen_operacional)
 write_csv(
   tabla_operacional,
   here(
-    "outputs",
+    "outputs", "tables",
     "Regresiones_operacionales.csv"
   )
 )
@@ -115,7 +113,7 @@ write_csv(
 write_csv(
   resumen_operacional,
   here(
-    "outputs",
+    "outputs", "tables",
     "Resumen_coeficientes_operacionales.csv"
   )
 )
@@ -169,9 +167,9 @@ grafico_r2_operacional <- ggplot(
       hjust = 1
     )
   )
-grafico_r2_operacional
+
 ggsave(
-  filename = here(
+  filename = here("outputs",
     "figures",
     "Mapa_calor_R2_operacional.png"
   ),

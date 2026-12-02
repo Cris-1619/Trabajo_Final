@@ -82,9 +82,8 @@ grafico_integrado <- ggplot(
     legend.position = "bottom"
   )
 
-grafico_integrado
 ggsave(
-  filename = here(
+  filename = here("outputs",
     "figures",
     "Mapa_calor_correlaciones_integrado.png"
   ),
@@ -98,7 +97,7 @@ ggsave(
 write_csv(
   tabla_integrada,
   here(
-    "outputs",
+    "outputs", "tables",
     "Resultados_integrados.csv"
   )
 )

@@ -3,7 +3,7 @@ library(tidyverse)
 library(here)
 
 datos <- readRDS(
-  here("datos_procesados", "datos_largos.rds")
+  here("datos_procesados", "datos_anomalias.rds")
 )
 
 Antibioticos_Por_Sitio<-ggplot(
@@ -52,7 +52,7 @@ Antibioticos_Por_Sitio<-ggplot(
     panel.grid.minor = element_blank()
   )
 ggsave(
-  filename = here::here("figures", "Antibioticos_por_sitio.png"),
+  filename = here::here("outputs", "figures", "Antibioticos_por_sitio.png"),
   width = 12,
   height = 8,
   units = "in",

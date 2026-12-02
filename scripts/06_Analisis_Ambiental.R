@@ -3,7 +3,7 @@ library(here)
 library(broom)
 
 datos_largos <- readRDS(
-  here("datos_procesados", "datos_largos.rds")
+  here("datos_procesados", "datos_anomalias.rds")
 )
 datos_ambientales <- datos_largos |>
   pivot_longer(
@@ -106,20 +106,16 @@ tabla_resumen <- tabla_regresiones |>
   )
 
 View(tabla_resumen)
-dir.create(
-  here("outputs"),
-  recursive = TRUE,
-  showWarnings = FALSE
-)
+
 
 write_csv(
   tabla_regresiones,
-  here("outputs", "tabla_regresiones.csv")
+  here("outputs","tables", "tabla_regresiones.csv")
 )
 
 write_csv(
   tabla_resumen,
-  here("outputs", "Resumen_coeficientes.csv")
+  here("outputs","tables", "Resumen_coeficientes.csv")
 )
 grafico_r2 <- ggplot(
   tabla_regresiones,
@@ -171,9 +167,8 @@ grafico_r2 <- ggplot(
     strip.text = element_text(face = "bold")
   )
 
-grafico_r2
 ggsave(
-  filename = here(
+  filename = here("outputs",
     "figures",
     "Mapa_calor_R2.png"
   ),

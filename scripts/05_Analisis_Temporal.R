@@ -2,7 +2,7 @@ library(tidyverse)
 library(here)
 
 datos_largos <- readRDS(
-  here("datos_procesados", "datos_largos.rds")
+  here("datos_procesados", "datos_anomalias.rds")
 )
 grafico_temporal <- ggplot(
   datos_largos,
@@ -46,15 +46,9 @@ grafico_temporal <- ggplot(
     panel.grid.minor = element_blank()
   )
 
-grafico_temporal
-dir.create(
-  here("figures"),
-  recursive = TRUE,
-  showWarnings = FALSE
-)
 
 ggsave(
-  filename = here(
+  filename = here("outputs",
     "figures",
     "Evolucion_temporal_antibioticos.png"
   ),

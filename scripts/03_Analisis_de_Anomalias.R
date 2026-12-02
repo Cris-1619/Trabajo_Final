@@ -35,5 +35,20 @@ datos_anomalias |>
   arrange(Fecha) |>
   print(n = Inf)
 
+dir.create(
+  here::here("datos_procesados"),
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+saveRDS(
+  datos_largos,
+  here::here("datos_procesados", "datos_anomalias.rds")
+)
+
+write_csv(
+  datos_largos,
+  here::here("datos_procesados", "datos_anomalias.csv")
+)
 
 
