@@ -16,6 +16,7 @@ tabla_integrada <- bind_rows(
   mutate(
     Correlacion = sign(Coeficiente) * sqrt(R2)
   )
+
 grafico_integrado <- ggplot(
   tabla_integrada,
   aes(
@@ -26,8 +27,19 @@ grafico_integrado <- ggplot(
 ) +
   geom_tile(color = "white") +
   geom_text(
-    aes(label = round(Correlacion, 2)),
+    aes(
+      label = sprintf("%.2f", Correlacion),
+      color = abs(Correlacion) > 0.75
+    ),
     size = 3
+  ) +
+  scale_color_manual(
+    values = c(
+      "TRUE" = "white",
+      "FALSE" = "black"
+    ),
+    guide = "none",
+    na.value = "black"
   ) +
   facet_wrap(
     ~ Nombre_Sitio,
@@ -59,15 +71,15 @@ grafico_integrado <- ggplot(
   ) +
   scale_fill_gradient2(
     low = "#2166AC",
-    mid = "white",
-    high = "#B2182B",
+    mid = "#FFFFFF",
+    high = "#B35806",
     midpoint = 0,
     limits = c(-1, 1),
-    name = "Pearson (r)"
+    breaks = c(-1, -0.5, 0, 0.5, 1),
+    name = "Pearson (r)",
+    na.value = "grey90"
   ) +
   labs(
-    title = "Asociaciones ambientales y fisicoquímicas",
-    subtitle = "Correlaciones con las concentraciones de antibióticos - Datos simulados",
     x = "Variable explicativa",
     y = "Antibiótico"
   ) +
@@ -79,11 +91,18 @@ grafico_integrado <- ggplot(
       angle = 45,
       hjust = 1
     ),
-    legend.position = "bottom"
+    legend.position = "bottom",
+    plot.title = element_blank(),
+    plot.subtitle = element_blank()
   )
 
+# Visualización
+print(grafico_integrado)
+
+# Exportación de la figura
 ggsave(
-  filename = here("outputs",
+  filename = here(
+    "outputs",
     "figures",
     "Mapa_calor_correlaciones_integrado.png"
   ),
@@ -94,10 +113,12 @@ ggsave(
   bg = "white"
 )
 
+# Exportación de los resultados
 write_csv(
   tabla_integrada,
   here(
-    "outputs", "tables",
+    "outputs",
+    "tables",
     "Resultados_integrados.csv"
   )
 )
