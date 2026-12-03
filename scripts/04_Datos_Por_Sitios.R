@@ -1,12 +1,21 @@
-
 library(tidyverse)
 library(here)
 
+# Importación de datos
 datos <- readRDS(
   here("datos_procesados", "datos_anomalias.rds")
 )
 
-Antibioticos_Por_Sitio<-ggplot(
+# Paleta de colores accesible (Okabe-Ito)
+paleta_sitios <- c(
+  "La Farfana - Afluente" = "#E69F00",
+  "El Trebal - Efluente" = "#0072B2",
+  "Mapocho - Aguas arriba" = "#009E73",
+  "Mapocho - Aguas abajo" = "#CC79A7"
+)
+
+# Generación del gráfico
+Antibioticos_Por_Sitio <- ggplot(
   datos,
   aes(
     x = Nombre_Sitio,
@@ -15,46 +24,46 @@ Antibioticos_Por_Sitio<-ggplot(
   )
 ) +
   geom_boxplot(
-    outlier.alpha = 0.4,
-    na.rm = TRUE
+    color = "black",
+    alpha = 0.9
   ) +
   facet_wrap(
     ~ Antibiotico,
     scales = "free_y",
-    ncol = 5,
-    axes = "all_x",
-    axis.labels = "all_x"
+    ncol = 5
   ) +
-  scale_x_discrete(
-    limits = c(
-      "La Farfana - Afluente",
-      "El Trebal - Efluente",
-      "Mapocho - Aguas arriba",
-      "Mapocho - Aguas abajo"
-    ),
-    labels = c(
-      "Afluente",
-      "Efluente",
-      "Río arriba",
-      "Río abajo"
-    )
+  scale_fill_manual(values = paleta_sitios) +
+  theme_bw() +
+  labs(
+    x = "Sitio de muestreo",
+    y = "Concentración (ng/L)",
+    fill = "Sitio de muestreo"
   ) +
   theme(
     axis.text.x = element_text(
       angle = 45,
-      hjust = 1,
-      size = 9
+      hjust = 1
     ),
-    strip.text = element_text(
-      face = "bold",
-      size = 12
-    ),
-    panel.grid.minor = element_blank()
+    axis.title.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    legend.position = "bottom"
   )
+
+# Visualización del gráfico
+print(Antibioticos_Por_Sitio)
+
+# Exportación del gráfico
 ggsave(
-  filename = here::here("outputs", "figures", "Antibioticos_por_sitio.png"),
+  filename = here(
+    "outputs",
+    "figures",
+    "Antibioticos_por_sitio.png"
+  ),
+  plot = Antibioticos_Por_Sitio,
   width = 12,
   height = 8,
   units = "in",
-  dpi = 300
+  dpi = 300,
+  bg = "white"
 )
