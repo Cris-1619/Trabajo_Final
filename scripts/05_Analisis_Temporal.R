@@ -78,7 +78,7 @@ ggsave(
   filename = here(
     "outputs",
     "figures",
-    "Evolucion_Temporal.png"
+    "Evolucion_temporal_antibioticos.png"
   ),
   plot = Evolucion_Temporal,
   width = 12,
