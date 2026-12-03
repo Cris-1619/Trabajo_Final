@@ -1,59 +1,87 @@
 library(tidyverse)
 library(here)
 
-datos_largos <- readRDS(
+# Importación de datos
+datos <- readRDS(
   here("datos_procesados", "datos_anomalias.rds")
 )
-grafico_temporal <- ggplot(
-  datos_largos,
+
+# Paleta de colores Okabe-Ito
+paleta_sitios <- c(
+  "La Farfana - Afluente" = "#E69F00",
+  "El Trebal - Efluente" = "#0072B2",
+  "Mapocho - Aguas arriba" = "#009E73",
+  "Mapocho - Aguas abajo" = "#CC79A7"
+)
+
+# Tipos de líneas
+lineas_sitios <- c(
+  "La Farfana - Afluente" = "solid",
+  "El Trebal - Efluente" = "dashed",
+  "Mapocho - Aguas arriba" = "dotted",
+  "Mapocho - Aguas abajo" = "dotdash"
+)
+
+# Formas de los puntos
+formas_sitios <- c(
+  "La Farfana - Afluente" = 16,
+  "El Trebal - Efluente" = 17,
+  "Mapocho - Aguas arriba" = 15,
+  "Mapocho - Aguas abajo" = 18
+)
+
+# Generación del gráfico
+Evolucion_Temporal <- ggplot(
+  datos,
   aes(
     x = Fecha,
     y = Concentracion_ng_L,
     color = Nombre_Sitio,
+    linetype = Nombre_Sitio,
+    shape = Nombre_Sitio,
     group = Nombre_Sitio
   )
 ) +
-  geom_line(linewidth = 0.7) +
-  geom_point(size = 1.2, alpha = 0.7) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2) +
   facet_wrap(
     ~ Antibiotico,
     scales = "free_y",
-    ncol = 5,
-    axes = "all_x",
-    axis.labels = "all_x"
+    ncol = 5
   ) +
-  scale_x_date(
-    date_labels = "%d/%m",
-    date_breaks = "7 days"
-  ) +
+  scale_color_manual(values = paleta_sitios) +
+  scale_linetype_manual(values = lineas_sitios) +
+  scale_shape_manual(values = formas_sitios) +
+  theme_bw() +
   labs(
-    title = "Evolución temporal de los antibióticos",
-    subtitle = "Datos simulados",
-    x = "Fecha de muestreo",
+    x = "Fecha de monitoreo",
     y = "Concentración (ng/L)",
-    color = "Sitio de muestreo"
+    color = "Sitio de muestreo",
+    linetype = "Sitio de muestreo",
+    shape = "Sitio de muestreo"
   ) +
-  theme_minimal() +
   theme(
-    legend.position = "bottom",
     axis.text.x = element_text(
       angle = 45,
       hjust = 1
     ),
-    strip.text = element_text(
-      face = "bold"
-    ),
-    panel.grid.minor = element_blank()
+    panel.grid.minor = element_blank(),
+    strip.text = element_text(face = "bold"),
+    legend.position = "bottom"
   )
 
+# Visualización
+print(Evolucion_Temporal)
 
+# Exportación
 ggsave(
-  filename = here("outputs",
+  filename = here(
+    "outputs",
     "figures",
-    "Evolucion_temporal_antibioticos.png"
+    "Evolucion_Temporal.png"
   ),
-  plot = grafico_temporal,
-  width = 16,
+  plot = Evolucion_Temporal,
+  width = 12,
   height = 8,
   units = "in",
   dpi = 300,
