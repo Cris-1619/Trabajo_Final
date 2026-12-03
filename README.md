@@ -136,9 +136,13 @@ flowchart TD
 ```
 ## Principales resultados
 
+### Anomalías
+
+La detección de anomalías se realizó mediante el rango intercuartílico (IQR), con el propósito de identificar concentraciones de antibióticos que se alejan de su comportamiento habitual. La identificación de estos valores permite reconocer posibles eventos de aumento o disminución inusual de las concentraciones. Sin embargo, estos registros no deben considerarse necesariamente errores de medición, ya que podrían estar asociados a cambios en las condiciones ambientales, hidrológicas o fisicoquímicas del sistema. En este caso no se encontraron valores asociados.
+
 ### Distribución espacial de las concentraciones de antibioticos
 
-![Factores principales asociados a los antibióticos](outputs/figures/Antibioticos_por_sitio.png)
+![Diagramas de caja de las concentraciones de diez antibióticos por sitio de muestreo](outputs/figures/Antibioticos_por_sitio.png)
 
 Los diagramas de caja muestran diferencias en las concentraciones de los diez antibióticos entre los distintos sitios de monitoreo. Las mayores concentraciones se observan en el afluente de La Farfana, destacando la amoxicilina (AMX), el sulfametoxazol (SMX) y la cefalexina (CFX), mientras que la oxitetraciclina (OTC) presenta las menores concentraciones.
 
@@ -148,7 +152,7 @@ Respecto al río Mapocho, se observan mayores concentraciones aguas abajo en com
 
 ### Evolución temporal de las concentraciones de antibióticos
 
-![Factores principales asociados a los antibióticos](outputs/figures/Evolucion_temporal_antibioticos.png)
+![Evolución temporal de las concentraciones de antibióticos durante diez días](outputs/figures/Evolucion_temporal_antibioticos.png)
 
 El análisis temporal permite identificar las fluctuaciones en las concentraciones de los antibióticos durante los diez días de monitoreo simulado. En términos generales, los compuestos presentan un comportamiento temporal similar, con períodos de aumento y disminución de sus concentraciones.
 
@@ -158,7 +162,7 @@ Estas fluctuaciones podrían estar asociadas a cambios en las condiciones ambien
 
 ### Asociación entre las concentraciones de antibióticos y las variables fisicoquímicas
 
-![Factores principales asociados a los antibióticos](outputs/figures/Mapa_calor_correlaciones_integrado.png)
+![Mapa de calor de las correlaciones de Pearson entre antibióticos y variables explicativas por sitios](outputs/figures/Mapa_calor_correlaciones_integrado.png)
 
 El análisis de correlación de Pearson permite explorar la dirección y magnitud de las asociaciones lineales entre las concentraciones de los antibióticos y las variables ambientales, hidrológicas y fisicoquímicas consideradas.
 
